@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>برای تو 💙</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #eaf7ff, #f9fcff);
+      color: #4b6070;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* پس‌زمینه */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(173, 220, 245, 0.18);
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .bubble:nth-child(1) {
+      width: 180px;
+      height: 180px;
+      top: 8%;
+      right: -50px;
+    }
+
+    .bubble:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      bottom: 15%;
+      left: -30px;
+      animation-delay: 2s;
+    }
+
+    .bubble:nth-child(3) {
+      width: 70px;
+      height: 70px;
+      top: 45%;
+      left: 20%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-25px);
+      }
+    }
+
+    /* صفحه */
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 35px 20px 60px;
+    }
+
+    /* هدر */
+
+    .hero {
+      text-align: center;
+      padding: 55px 20px 40px;
+    }
+
+    .small-title {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: #86b8d3;
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      color: #5c9fc2;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 2;
+      color: #718695;
+    }
+
+    /* کارت‌ها */
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(166, 211, 233, 0.35);
+      border-radius: 25px;
+      padding: 32px 28px;
+      margin: 22px 0;
+      box-shadow: 0 10px 35px rgba(110, 170, 200, 0.10);
+      backdrop-filter: blur(8px);
+    }
+
+    .card h2 {
+      color: #609fbe;
+      font-size: 23px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .card p {
+      line-height: 2.25;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    /* جمله‌های کوتاه */
+
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .quote {
+      background: #f4fbff;
+      border-radius: 18px;
+      padding: 18px 15px;
+      text-align: center;
+      line-height: 1.9;
+      font-size: 14px;
+      transition: 0.25s;
+    }
+
+    .quote:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(100, 170, 200, 0.12);
+    }
+
+    /* بخش من اینجام */
+
+    .presence {
+      background: linear-gradient(135deg, #e8f7ff, #f8fcff);
+    }
+
+    .presence p {
+      font-size: 17px;
+    }
+
+    .highlight {
+      color: #4c9bc1;
+      font-weight: bold;
+    }
+
+    /* حواسمو پرت کن */
+
+    .distraction {
+      text-align: center;
+    }
+
+    .fun-button {
+      border: none;
+      background: #a9d9ef;
+      color: white;
+      padding: 14px 27px;
+      border-radius: 50px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.25s;
+      margin-top: 10px;
+      font-family: inherit;
+    }
+
+    .fun-button:hover {
+      background: #8fc9e4;
+      transform: scale(1.04);
+    }
+
+    #funText {
+      min-height: 65px;
+      margin-top: 22px;
+      color: #618092;
+      font-size: 17px;
+      line-height: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* پایان */
+
+    .ending {
+      text-align: center;
+      padding: 45px 20px 25px;
+    }
+
+    .ending h2 {
+      color: #609fbe;
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    .ending p {
+      line-height: 2.4;
+      font-size: 16px;
+    }
+
+    .heart {
+      font-size: 30px;
+      margin-top: 25px;
+      animation: heartbeat 2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    footer {
+      text-align: center;
+      color: #9ab5c4;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+
+    /* موبایل */
+
+    @media (max-width: 600px) {
+
+      .hero {
+        padding-top: 35px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .card {
+        padding: 27px 19px;
+      }
+
+      .quotes {
+        grid-template-columns: 1fr;
+      }
+
+      .card h2 {
+        font-size: 21px;
+      }
+
+      .card p {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <main class="page">
+
+    <!-- شروع -->
+
+    <section class="hero">
+
+      <div class="small-title">
+        A LITTLE PLACE FOR YOU
+      </div>
+
+      <h1>برای تو 💙</h1>
+
+      <p>
+        برای روزهایی که حالت خوب نیست...
+        <br>
+        برای وقت‌هایی که فقط دلت می‌خواد یکم آروم باشی.
+      </p>
+
+    </section>
+
+
+    <!-- اگر حالت خوب نیست -->
+
+    <section class="card">
+
+      <h2>اگر امروز حالت خوب نیست...</h2>
+
+      <p>
+        اشکالی نداره اگر امروز قوی نیستی.
+        <br>
+        لازم نیست همه‌چیز رو همین امروز درست کنی.
+        <br>
+        بعضی روزها فقط باید بگذرن. همین.
+        <br><br>
+
+        لازم نیست جلوی من وانمود کنی که خوبی.
+        <br>
+        می‌تونی خسته باشی.
+        <br>
+        می‌تونی ساکت باشی.
+        <br>
+        می‌تونی حتی هیچ حرفی نزنی.
+      </p>
+
+    </section>
+
+
+    <!-- جمله‌های کوچک -->
+
+    <section class="card">
+
+      <h2>چندتا چیز که شاید لازم باشه یادت بیاد 🤍</h2>
+
+      <div class="quotes">
+
+        <div class="quote">
+          لازم نیست همیشه قوی باشی.
+        </div>
+
+        <div class="quote">
+          روز بد، یعنی فقط یک روز بد.
+        </div>
+
+        <div class="quote">
+          لازم نیست همه جواب‌ها رو همین الان پیدا کنی.
+        </div>
+
+        <div class="quote">
+          تو برای آدم‌های اطرافت مهمی.
+        </div>
+
+        <div class="quote">
+          این روزها قرار نیست برای همیشه همین‌طور بمونن.
+        </div>
+
+        <div class="quote">
+          یکم به خودت فرصت بده.
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- من اینجام -->
+
+    <section class="card presence">
+
+      <h2>من اینجام 🫂</h2>
+
+      <p>
+
+        اگر خواستی حرف بزنی، گوش می‌دم.
+        <br>
+
+        اگر نخواستی حرف بزنی، باز هم هستم.
+        <br>
+
+        اگر خواستی حواست پرت بشه، باهات میام.
+        <br>
+
+        اگر فقط خواستی ساکت باشی، کنارت می‌مونم.
+        <br><br>
+
+        قرار نیست چیزی رو به زور ازت بیرون بکشم.
+        <br>
+
+        فقط نمی‌خوام وقتی حالت خوب نیست،
+        فکر کنی باید تنهایی ازش رد بشی.
+        <br><br>
+
+        <span class="highlight">
+          لازم نیست الان خوب باشی.
+        </span>
+
+        <br>
+
+        فقط بدون که تنها نیستی. 🤍
+
+      </p>
+
+    </section>
+
+
+    <!-- حواسمو پرت کن -->
+
+    <section class="card distraction">
+
+      <h2>حواسمو پرت کن :)</h2>
+
+      <p>
+        خب حالا برای چند ثانیه هم که شده
+        <br>
+        بیا به چیزای مهم‌تر فکر کنیم 😂
+      </p>
+
+      <button class="fun-button" onclick="showFunText()">
+        حواسمو پرت کن
+      </button>
+
+      <div id="funText">
+        روی دکمه بزن :)
+      </div>
+
+    </section>
+
+
+    <!-- چرا این سایت -->
+
+    <section class="card">
+
+      <h2>چرا این سایت رو ساختم؟</h2>
+
+      <p>
+
+        چون یه مدت طولانی تو یکی از آدم‌هایی بودی
+        که وقتی من حالم خوب نبود، کنارم بودی.
+        <br><br>
+
+        و حالا که خودت یه کم خسته‌ای،
+        دلم نمی‌خواست فقط بگم «خوب میشی».
+        <br><br>
+
+        دلم خواست یه جای کوچیک درست کنم
+        که هر وقت اومدی اینجا،
+        یادت بیاد یکی هست که برات اهمیت قائله.
+        <br><br>
+
+        قرار نیست این سایت همه‌چیز رو درست کنه.
+        <br>
+
+        فقط می‌خوام یه گوشه کوچیک باشه
+        که همیشه بهت یادآوری کنه:
+        <br><br>
+
+        <span class="highlight">
+          لازم نیست تنهایی از پسش بربیای. 🫂
+        </span>
+
+      </p>
+
+    </section>
+
+
+    <!-- پایان -->
+
+    <section class="ending">
+
+      <h2>Before you leave... 💙</h2>
+
+      <p>
+
+        امروز هرچقدر هم سخت بوده،
+        <br>
+        تو ازش رد شدی.
+        <br><br>
+
+        همین برای امروز کافیه.
+        <br>
+
+        فردا رو بذار برای فردا.
+        <br><br>
+
+        و اگر دوباره یه روز خیلی سخت شد...
+        <br><br>
+
+        <strong>برگرد اینجا.</strong>
+        <br>
+
+        اینجا همیشه یه جای کوچیک برای تو هست.
+
+      </p>
+
+      <div class="heart">
+        🫂
+      </div>
+
+    </section>
+
+
+    <footer>
+      made with a lot of care, just for you 💙
+    </footer>
+
+  </main>
+
+
+  <script>
+
+    const funTexts = [
+      "فکر کردی من ساده ام؟ 😭😂",
+      "گونوشابه 🗿",
+      "خب حالا برو یه لیوان آب بخور :))",
+      "فعلاً اجازه نداری زیادی فکر کنی 😭",
+      "ذهن عزیز، لطفاً امروز مرخصی بگیر. ممنون. 😂",
+      "اومدی اینجا که ناراحت باشی؟ نخیررر 😂",
+      "یک عدد لبخند تحویل بگیر :)",
+      "هیچی، فقط خواستم بگم گونوشابه 😂",
+      "خب... حالا یکم به چیزای الکی فکر کنیم.",
+      "این دکمه رسماً مسئول پرت کردن حواس شماست."
+    ];
+
+    function showFunText() {
+
+      const text = document.getElementById("funText");
+
+      const randomIndex =
+        Math.floor(Math.random() * funTexts.length);
+
+      text.style.opacity = "0";
+
+      setTimeout(() => {
+
+        text.innerText = funTexts[randomIndex];
+
+        text.style.opacity = "1";
+
+      }, 180);
+
+    }
+
+  </script>
+
+</body>
+</html>
